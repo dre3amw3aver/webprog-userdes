@@ -110,3 +110,49 @@ export default function App() {
             </button>
           </div>
         )}
+
+        {/* HOME VIEW */}
+        {activeTab === "Home" && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {/* Left Column (Curators & Quick Create) */}
+            <div className="lg:col-span-5 space-y-6">
+              <div>
+                <h2 className="text-2xl font-normal mb-3">Follow More Curators!</h2>
+                <div className="flex flex-wrap gap-4 items-start text-center">
+                  <button
+                    onClick={() => setIsModalOpen(true)}
+                    className="group cursor-pointer"
+                  >
+                    <div className="w-16 h-16 rounded-full bg-stone-200 border border-stone-900 flex items-center justify-center mx-auto mb-1 group-hover:bg-stone-900 group-hover:text-white transition">
+                      <Plus size={22} />
+                    </div>
+                    <span className="text-xs font-semibold">Publish</span>
+                  </button>
+
+                  {SUGGESTED_CURATORS.map((curator) => {
+                    const isFollowing = followedCurators.includes(curator.id);
+                    return (
+                      <div key={curator.id} className="text-center">
+                        <img
+                          src={curator.avatar}
+                          alt={curator.handle}
+                          className="w-16 h-16 rounded-full border border-stone-900 object-cover mx-auto mb-1"
+                        />
+                        <p className="text-xs font-semibold">{curator.handle}</p>
+                        <button
+                          onClick={() => handleToggleFollow(curator.id)}
+                          className={`mt-1 text-[11px] px-2.5 py-0.5 rounded-full border border-stone-900 cursor-pointer ${
+                            isFollowing
+                              ? "bg-stone-900 text-white"
+                              : "bg-transparent text-stone-900 hover:bg-stone-900 hover:text-white"
+                          }`}
+                        >
+                          {isFollowing ? "Following" : "Follow"}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <hr className="border-stone-900/30" />
