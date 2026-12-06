@@ -52,4 +52,52 @@ export default function CommunitySidebar({
           ))}
         </div>
       </div>
+
+      {/* Followers */}
+      <div>
+        <h4 className="font-bold text-lg mb-2">Followers</h4>
+        <div className="flex items-center gap-3">
+          {FOLLOWER_USERS.map((u) => (
+            <div key={u.id} className="text-center">
+              <img
+                src={u.avatar}
+                alt={u.handle}
+                className="w-11 h-11 rounded-full border border-stone-900 object-cover mx-auto"
+              />
+              <span className="text-xs block mt-1">{u.handle}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Suggested Curators */}
+      <div>
+        <h4 className="font-bold text-lg mb-2">Suggested Curators</h4>
+        <div className="space-y-2">
+          {SUGGESTED_CURATORS.map((curator) => {
+            const isFollowing = followedCurators.includes(curator.id);
+            return (
+              <div
+                key={curator.id}
+                className="flex items-center justify-between border border-stone-900 rounded-xl px-3 py-2 bg-white/60"
+              >
+                <span className="text-sm font-semibold">@{curator.handle}</span>
+                <button
+                  onClick={() => onToggleFollow(curator.id)}
+                  className={`text-xs px-3 py-1 rounded-full border border-stone-900 cursor-pointer ${
+                    isFollowing
+                      ? "bg-[#2c1d18] text-white"
+                      : "bg-transparent text-stone-900 hover:bg-[#2c1d18] hover:text-white"
+                  }`}
+                >
+                  {isFollowing ? "Following" : "Follow"}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </aside>
+  );
+}
             
