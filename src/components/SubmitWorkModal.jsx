@@ -69,3 +69,66 @@ export default function SubmitWorkModal({ isOpen, onClose, onAddWork }) {
               className="w-full border-b-2 border-stone-900 bg-transparent py-1.5 focus:outline-none"
             />
           </div>
+
+          <div>
+            <label className="block text-base font-semibold mb-1">
+              Creator Name *
+            </label>
+            <input
+              type="text"
+              value={author}
+              onChange={(e) => setAuthor(e.target.value)}
+              placeholder="e.g., @julianne"
+              className="w-full border-b-2 border-stone-900 bg-transparent py-1.5 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-base font-semibold mb-1">
+              Aesthetic Category
+            </label>
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="w-full border border-stone-900 rounded-full px-3 py-1.5 bg-white"
+            >
+              <option value="Dark Academia">Dark Academia</option>
+              <option value="Minimalist">Minimalist</option>
+              <option value="Maximalist">Maximalist</option>
+              <option value="Retro">Retro</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-base font-semibold mb-1">
+              Cover Image URL (optional)
+            </label>
+            <input
+              type="url"
+              value={image}
+              onChange={(e) => setImage(e.target.value)}
+              placeholder="https://..."
+              className="w-full border-b-2 border-stone-900 bg-transparent py-1.5 focus:outline-none"
+            />
+          </div>
+
+          <div className="flex justify-end gap-3 pt-3">
+            <button
+              type="button"
+              onClick={onClose}
+              className="border border-stone-900 rounded-full px-5 py-1.5 text-stone-900 hover:bg-stone-200 cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="bg-stone-900 text-white rounded-full px-6 py-1.5 font-semibold hover:bg-stone-800 cursor-pointer"
+            >
+              Publish
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
