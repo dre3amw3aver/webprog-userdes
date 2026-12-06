@@ -82,3 +82,78 @@ export default function AuthView({ onLoginSuccess }) {
             </p>
           </div>
         )}
+
+        {/* SIGN UP VIEW */}
+        {mode === "signup" && (
+          <div>
+            <div className="w-20 h-20 rounded-full bg-[#2c1d18] text-white flex items-center justify-center mx-auto mb-3 shadow">
+              <UserCog size={36} />
+            </div>
+            <span className="inline-block bg-[#2c1d18] text-white rounded-full px-8 py-1.5 text-lg mb-5 shadow">
+              Sign Up
+            </span>
+
+            <form
+              onSubmit={handleSignupSubmit}
+              className="border-2 border-stone-900 rounded-2xl p-6 bg-white/60 text-left space-y-4"
+            >
+              {error && (
+                <p className="text-sm text-red-700 bg-red-100 border border-red-400 rounded-lg px-3 py-1.5">
+                  {error}
+                </p>
+              )}
+
+              <div className="flex items-center gap-3">
+                <label className="w-24 text-lg">Name:</label>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Enter your full name"
+                  className="flex-1 border-b-2 border-stone-900 bg-transparent py-1 focus:outline-none"
+                />
+              </div>
+
+              <div className="flex items-center gap-3">
+                <label className="w-24 text-lg">Username:</label>
+                <input
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="@username"
+                  className="flex-1 border-b-2 border-stone-900 bg-transparent py-1 focus:outline-none"
+                />
+              </div>
+
+              <div className="flex items-center gap-3">
+                <label className="w-24 text-lg">Password:</label>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="flex-1 border-b-2 border-stone-900 bg-transparent py-1 focus:outline-none"
+                />
+              </div>
+
+              <div className="flex justify-center gap-4 pt-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode("welcome");
+                    setError("");
+                  }}
+                  className="border border-stone-900 rounded-full px-7 py-1.5 hover:bg-stone-200 cursor-pointer"
+                >
+                  cancel
+                </button>
+                <button
+                  type="submit"
+                  className="bg-[#2c1d18] text-white rounded-full px-7 py-1.5 shadow hover:opacity-90 cursor-pointer"
+                >
+                  continue
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
