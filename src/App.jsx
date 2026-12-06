@@ -84,3 +84,29 @@ export default function App() {
         onOpenReminders={() => setIsRemindersOpen(true)}
         reminderCount={reminders.length}
       />
+
+      <main className="max-w-7xl mx-auto px-6 py-6">
+        {/* Dismissible Active Site Skin Alert Banner */}
+        {showBanner && (
+          <div className="bg-amber-200/70 border border-stone-900 rounded-full px-5 py-2 mb-6 flex items-center justify-between text-sm md:text-base shadow-sm">
+            <div className="flex items-center gap-2">
+              <Palette size={18} />
+              <span>
+                <strong>Active Site Skin:</strong> {activeSkin.name} — Want to
+                customize your workspace theme?{" "}
+                <button
+                  onClick={() => setActiveTab("Skins")}
+                  className="underline font-bold cursor-pointer"
+                >
+                  Browse Skins
+                </button>
+              </span>
+            </div>
+            <button
+              onClick={() => setShowBanner(false)}
+              className="font-bold px-2 hover:opacity-70 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        )}
