@@ -16,3 +16,36 @@ export default function SubmitWorkModal({ isOpen, onClose, onAddWork }) {
       setError("Please fill in both the artwork title and creator name.");
       return;
     }
+
+    onAddWork({
+      id: Date.now(),
+      category,
+      title: title.trim(),
+      author: author.trim(),
+      image:
+        image.trim() ||
+        "https://i.pinimg.com/736x/55/8f/91/558f91c04fc6da07d1307b48008a604d.jpg",
+      likes: 1
+    });
+
+    setTitle("");
+    setAuthor("");
+    setImage("");
+    setError("");
+    onClose();
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+      <div className="bg-[#fbf6e9] border-2 border-stone-900 rounded-2xl max-w-md w-full p-6 shadow-xl">
+        <div className="flex items-center justify-between border-b border-stone-900 pb-3 mb-4">
+          <h3 className="text-2xl font-bold text-stone-900">
+            Publish Curated Work
+          </h3>
+          <button
+            onClick={onClose}
+            className="text-stone-700 hover:text-stone-900 cursor-pointer"
+          >
+            <X size={22} />
+          </button>
+        </div>
