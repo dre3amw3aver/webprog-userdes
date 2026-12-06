@@ -157,3 +157,35 @@ export default function AuthView({ onLoginSuccess }) {
             </form>
           </div>
         )}
+
+        {/* LOG IN VIEW */}
+        {mode === "login" && (
+          <div className="space-y-5">
+            <img
+              src="https://i.pinimg.com/736x/a2/48/df/a248df94fab70460d5dc5ae73f698fef.jpg"
+              alt="Profile Avatar"
+              className="w-44 h-44 rounded-full border-4 border-stone-900 shadow-lg object-cover mx-auto"
+            />
+            <div className="bg-[#2c1d18] text-white rounded-full py-3 px-8 text-2xl shadow inline-block">
+              Log in as <strong>usern@m3</strong>?
+            </div>
+            <div className="flex justify-center gap-4">
+              <button
+                onClick={() => onLoginSuccess({ name: "Darna", username: "@usern@m3" })}
+                className="border border-stone-900 rounded-2xl px-8 py-2 text-xl font-semibold hover:bg-stone-900 hover:text-white transition cursor-pointer"
+              >
+                yes
+              </button>
+              <button
+                onClick={() => setMode("welcome")}
+                className="border border-stone-900 rounded-2xl px-8 py-2 text-xl hover:bg-stone-200 transition cursor-pointer"
+              >
+                cancel
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
