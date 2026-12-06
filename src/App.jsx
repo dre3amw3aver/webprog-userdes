@@ -102,12 +102,12 @@ export default function App() {
     }
   ]);
 
-  // 1. Show Sign-Up / Log-In screen first
+  // Show Sign-Up / Log-In screen first
   if (!user) {
     return <AuthView onLoginSuccess={(loggedInUser) => setUser(loggedInUser)} />;
   }
 
-  // 2. Show Full-Screen Curator Canvas when creating a Portfolio or work
+  // Show Full-Screen Curator Canvas when creating a Portfolio or work
   if (canvasMode) {
     return (
       <CanvasEditor
@@ -221,7 +221,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================== 1. HOME PAGE ==================== */}
+        {/*HOME PAGE*/}
         {activeTab === "Home" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-5 space-y-6">
@@ -267,11 +267,10 @@ export default function App() {
 
               <hr className="border-stone-900/30" />
 
-              {/* SEPARATE "CREATE YOUR WORK" SECTION WITH PUBLISH & TEMPLATES */}
+              {/*CREATE YOUR WORK"*/}
               <div>
                 <h2 className="text-2xl font-normal mb-3">Create Your Work</h2>
                 <div className="grid grid-cols-4 gap-4 text-center">
-                  {/* Publish Button inside Create Your Work */}
                   <button
                     onClick={() => setIsModalOpen(true)}
                     className="group cursor-pointer"
@@ -347,7 +346,7 @@ export default function App() {
                   <img
                     src="https://i.pinimg.com/736x/55/8f/91/558f91c04fc6da07d1307b48008a604d.jpg"
                     alt="Featured Art"
-                    className="w-full h-full max-h-[480px] object-cover"
+                    className="w-full h-full max-h-[700px] object-cover"
                   />
                 </div>
                 <div className="md:col-span-5 p-6 flex flex-col justify-between">
@@ -381,7 +380,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================== 2. CURATE GALLERY ==================== */}
+        {/*CURATE GALLERY*/}
         {activeTab === "Curate" && (
           <div>
             <div className="text-center mb-8">
@@ -431,7 +430,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================== 3. TEMPLATES PAGE ==================== */}
+        {/*TEMPLATES PAGE*/}
         {activeTab === "Templates" && (
           <div>
             <h2 className="text-4xl font-normal mb-6">Curator's Templates</h2>
@@ -470,7 +469,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================== 4. COMMUNITY & ARTICLES ==================== */}
+        {/*COMMUNITY & ARTICLES*/}
         {activeTab === "Community" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <CommunitySidebar
@@ -598,7 +597,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================== 5. PARTNERSHIPS PAGE ==================== */}
+        {/*PARTNERSHIPS PAGE*/}
         {activeTab === "Partnerships" && (
           <div className="max-w-3xl mx-auto text-center py-8 space-y-6">
             <h1 className="text-5xl font-normal">
@@ -628,7 +627,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================== 6. RESOURCES PAGE ==================== */}
+        {/*RESOURCES PAGE*/}
         {activeTab === "Resources" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <CommunitySidebar
@@ -665,7 +664,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================== 7. SKINS PAGE ==================== */}
+        {/*SKINS PAGE*/}
         {activeTab === "Skins" && (
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
             <div className="md:col-span-4 md:border-r md:border-stone-900 md:pr-6">
@@ -726,7 +725,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================== 8. ABOUT PAGE ==================== */}
+        {/*ABOUT PAGE*/}
         {activeTab === "About" && (
           <div className="max-w-3xl mx-auto">
             <div className="grid grid-cols-3 border border-stone-900 rounded-t-2xl overflow-hidden">
@@ -800,7 +799,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================== 9. PROFILE / ACCOUNT PAGE ==================== */}
+        {/*PROFILE / ACCOUNT PAGE*/}
         {activeTab === "Account" && (
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
             <div className="md:col-span-4 text-center md:border-r md:border-stone-900 md:pr-6">
@@ -895,7 +894,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================== 10. MESSAGES / INBOX PAGE ==================== */}
+        {/*MESSAGES / INBOX PAGE*/}
         {activeTab === "Inbox" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Left Thread List */}
