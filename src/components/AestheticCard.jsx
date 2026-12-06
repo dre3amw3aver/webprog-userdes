@@ -24,3 +24,12 @@ export default function AestheticCard({
           className="w-full h-full object-cover"
         />
       </div>
+
+      {/* Card Body */}
+      <div className="p-4 flex flex-col justify-between flex-1">
+        <div>
+          <h3 className="text-xl font-semibold text-stone-900 leading-snug">
+            {title}
+          </h3>
+          <p className="text-sm text-stone-600 mt-0.5">By {author}</p>
+        </div>
