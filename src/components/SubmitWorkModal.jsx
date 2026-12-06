@@ -49,3 +49,23 @@ export default function SubmitWorkModal({ isOpen, onClose, onAddWork }) {
             <X size={22} />
           </button>
         </div>
+
+        {error && (
+          <div className="bg-red-100 border border-red-700 text-red-900 text-sm px-3 py-2 rounded-lg mb-3">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-base font-semibold mb-1">
+              Artwork Title *
+            </label>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="e.g., Velvet Library Study"
+              className="w-full border-b-2 border-stone-900 bg-transparent py-1.5 focus:outline-none"
+            />
+          </div>
