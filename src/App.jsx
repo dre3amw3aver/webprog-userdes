@@ -439,3 +439,19 @@ export default function App() {
           </div>
         )}
       </main>
+
+      <SubmitWorkModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onAddWork={handleAddWork}
+      />
+
+      <RemindersDrawer
+        isOpen={isRemindersOpen}
+        onClose={() => setIsRemindersOpen(false)}
+        reminders={reminders}
+        onCompleteReminder={handleCompleteReminder}
+      />
+    </div>
+  );
+}
