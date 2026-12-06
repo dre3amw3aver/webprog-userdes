@@ -35,3 +35,52 @@ export default function App() {
   ]);
 
   const categories = ["All", "Dark Academia", "Minimalist", "Maximalist", "Retro"];
+
+  // Filtered works based on category tab + search bar
+  const filteredWorks = works.filter((item) => {
+    const matchesCategory =
+      selectedCategory === "All" || item.category === selectedCategory;
+    const matchesSearch =
+      item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.author.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.category.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
+  const handleToggleLike = (id) => {
+    setLikedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const handleToggleBookmark = (id) => {
+    setBookmarkedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const handleToggleFollow = (id) => {
+    setFollowedCurators((prev) =>
+      prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]
+    );
+  };
+
+  const handleAddWork = (newWork) => {
+    setWorks([newWork, ...works]);
+    setActiveTab("Curate");
+  };
+
+  const handleCompleteReminder = (id) => {
+    setReminders((prev) => prev.filter((r) => r.id !== id));
+  };
+
+  return (
+    <div className={`min-h-screen transition-colors duration-300 ${activeSkin.bgClass}`}>
+      <Navbar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        onOpenReminders={() => setIsRemindersOpen(true)}
+        reminderCount={reminders.length}
+      />
