@@ -282,3 +282,160 @@ export default function App() {
             )}
           </div>
         )}
+
+        {/* COMMUNITY VIEW */}
+        {activeTab === "Community" && (
+          <div className="max-w-2xl mx-auto">
+            <div className="border border-stone-900 rounded-2xl overflow-hidden bg-white shadow-sm">
+              <div className="p-4 border-b border-stone-200 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-stone-900 text-white flex items-center justify-center font-bold">
+                    M
+                  </div>
+                  <strong>martinsmilkshakenor</strong>
+                </div>
+                <span className="text-sm text-stone-500">July 27, 2025</span>
+              </div>
+              <img
+                src="https://i.pinimg.com/736x/f6/f5/63/f6f56379330aee0965bc69ace57f0474.jpg"
+                alt="Community Post"
+                className="w-full max-h-[450px] object-cover"
+              />
+              <div className="p-5">
+                <p className="text-lg mb-3">
+                  <strong>martinsmilkshakenor</strong> hiiii guyzzzz, guess who's
+                  back from da street??? it's m333333333!!!
+                </p>
+                <div className="border-t border-stone-200 pt-3 space-y-1 text-base text-stone-700">
+                  <p>
+                    <strong>jamal.antartica</strong> wilkam bak sis
+                  </p>
+                  <p>
+                    <strong>martinsmilkshakenor</strong> thenks bhie
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* SKINS VIEW (Live Theme Switcher) */}
+        {activeTab === "Skins" && (
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <div className="md:col-span-4 md:border-r md:border-stone-900 md:pr-6">
+              <h2 className="text-3xl font-normal mb-3 flex items-center gap-2">
+                <Sparkles size={24} /> Site Skins
+              </h2>
+              <p className="text-base text-stone-700 mb-4">
+                A site skin lets you change the way Curator is presented when you
+                are logged in to your account. Click any skin card to apply it live.
+              </p>
+              <div className="border border-stone-900 rounded-xl p-4 bg-white/80">
+                <p>
+                  <strong>Skin In-Use:</strong> {activeSkin.name}
+                </p>
+                <p className="text-stone-600 text-sm mt-1">
+                  Saved Bookmarks: {bookmarkedIds.length} items
+                </p>
+              </div>
+            </div>
+
+            <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-4">
+              {SITE_SKINS.map((skin, idx) => {
+                const isSelected = activeSkin.id === skin.id;
+                return (
+                  <button
+                    key={skin.id}
+                    onClick={() => setActiveSkin(skin)}
+                    className={`border-2 border-stone-900 rounded-xl p-6 text-center transition cursor-pointer flex flex-col items-center justify-center ${
+                      skin.cardClass
+                    } ${isSelected ? "ring-4 ring-stone-900/30 scale-[1.02]" : ""}`}
+                  >
+                    <span className="text-2xl font-bold block">{idx + 1}</span>
+                    <span className="text-sm mt-1">{skin.name}</span>
+                    {isSelected && (
+                      <span className="mt-2 inline-flex items-center gap-1 text-xs underline">
+                        <Check size={14} /> Active
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* ABOUT VIEW (Interactive Tabs from about.html) */}
+        {activeTab === "About" && (
+          <div className="max-w-3xl mx-auto">
+            <div className="grid grid-cols-3 border border-stone-900 rounded-t-2xl overflow-hidden">
+              {["ABOUT", "ON SOCIALS", "OFFICIALS"].map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setAboutSubTab(tab)}
+                  className={`py-3 font-bold text-lg border-r last:border-r-0 border-stone-900 cursor-pointer ${
+                    aboutSubTab === tab
+                      ? "bg-stone-900 text-white"
+                      : "bg-white/60 text-stone-900 hover:bg-white"
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+
+            <div className="bg-white border border-t-0 border-stone-900 rounded-b-2xl p-8 shadow-md">
+              {aboutSubTab === "ABOUT" && (
+                <div>
+                  <h2 className="text-3xl mb-4">What is Curator All About?</h2>
+                  <p className="text-lg mb-4 leading-relaxed">
+                    Curator is a portfolio and creative showcase platform designed
+                    for individuals who want to display their work, express their
+                    creativity, and build their personal brand in a unique and
+                    customizable digital space.
+                  </p>
+                  <p className="text-lg leading-relaxed">
+                    Unlike traditional portfolio websites that offer limited
+                    customization, Curator gives users the freedom to personalize
+                    their profile or portfolio page through HTML coding or by
+                    selecting from a collection of ready-made skins and themes.
+                  </p>
+                </div>
+              )}
+
+              {aboutSubTab === "ON SOCIALS" && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="md:border-r md:border-stone-900 md:pr-6">
+                    <h4 className="text-2xl mb-3">Contact us at</h4>
+                    <ul className="space-y-2 text-lg">
+                      <li>• Instagram</li>
+                      <li>• YouTube</li>
+                      <li>• TikTok</li>
+                      <li>• Pinterest</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="font-bold">Contact No.</p>
+                    <p className="text-lg mb-3">+63 912 345 6780</p>
+                    <p className="font-bold">Gmail:</p>
+                    <p className="text-lg">curator@gmail.com</p>
+                  </div>
+                </div>
+              )}
+
+              {aboutSubTab === "OFFICIALS" && (
+                <div className="text-center">
+                  <h2 className="text-3xl font-bold mb-4">Officials</h2>
+                  <ul className="space-y-2 text-xl">
+                    <li>Privacy</li>
+                    <li>Terms</li>
+                    <li>Accessibility Statement</li>
+                    <li>FAQ</li>
+                    <li>Events</li>
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </main>
