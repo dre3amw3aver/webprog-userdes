@@ -232,3 +232,53 @@ export default function App() {
                 Explore curated aesthetics from creators around the globe
               </p>
             </div>
+
+            {/* Filter Pills & Add Button */}
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+              <div className="flex flex-wrap gap-2">
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-4 py-1.5 rounded-full border border-stone-900 text-base transition cursor-pointer ${
+                      selectedCategory === cat
+                        ? "bg-stone-900 text-white font-semibold"
+                        : "bg-transparent text-stone-900 hover:bg-stone-900/10"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                onClick={() => setIsModalOpen(true)}
+                className="inline-flex items-center gap-2 bg-stone-900 text-white px-5 py-2 rounded-full font-semibold hover:bg-stone-800 cursor-pointer"
+              >
+                <Plus size={18} /> Add Curated Work
+              </button>
+            </div>
+
+            {/* Dynamic Grid */}
+            {filteredWorks.length === 0 ? (
+              <div className="text-center py-12 border border-dashed border-stone-900 rounded-2xl">
+                <p className="text-xl text-stone-600">
+                  No aesthetics match your filter or search query.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {filteredWorks.map((item) => (
+                  <AestheticCard
+                    key={item.id}
+                    item={item}
+                    isLiked={likedIds.includes(item.id)}
+                    isBookmarked={bookmarkedIds.includes(item.id)}
+                    onToggleLike={handleToggleLike}
+                    onToggleBookmark={handleToggleBookmark}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
