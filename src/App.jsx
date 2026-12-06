@@ -156,3 +156,79 @@ export default function App() {
               </div>
 
               <hr className="border-stone-900/30" />
+
+              {/* Featured Preview Box */}
+              <div className="bg-stone-900 text-white p-5 rounded-2xl border-2 border-stone-600 shadow-md">
+                <div className="flex justify-between items-center mb-3">
+                  <h3 className="text-xl font-normal">See Others Work</h3>
+                  <button
+                    onClick={() => setActiveTab("Curate")}
+                    className="text-xs border border-white rounded-full px-3 py-1 hover:bg-white hover:text-stone-900 transition cursor-pointer"
+                  >
+                    View Gallery
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <img
+                    src="https://i.pinimg.com/1200x/ad/d8/4f/add84fffe6bcb052a8cce87b46419a3b.jpg"
+                    alt="Art 1"
+                    className="rounded-lg border border-stone-400 h-36 w-full object-cover"
+                  />
+                  <img
+                    src="https://i.pinimg.com/1200x/ad/60/77/ad6077e705e47d41c3d5b7c941f3b422.jpg"
+                    alt="Art 2"
+                    className="rounded-lg border border-stone-400 h-36 w-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column (Hero Showcase Card) */}
+            <div className="lg:col-span-7">
+              <div className="bg-stone-900 text-white rounded-2xl overflow-hidden shadow-xl grid grid-cols-1 md:grid-cols-12 h-full">
+                <div className="md:col-span-7">
+                  <img
+                    src="https://i.pinimg.com/736x/55/8f/91/558f91c04fc6da07d1307b48008a604d.jpg"
+                    alt="Featured Art"
+                    className="w-full h-full max-h-[460px] object-cover"
+                  />
+                </div>
+                <div className="md:col-span-5 p-6 flex flex-col justify-between">
+                  <div>
+                    <h1 className="text-4xl font-normal leading-tight mb-4">
+                      Creativity Through Art and Society
+                    </h1>
+                    <p className="text-sm text-stone-300 leading-relaxed">
+                      From captivating visuals to unforgettable ideas, creativity
+                      thrives where artistic disciplines intersect. Discover curated
+                      works, connect with fellow creators, and explore a world
+                      where design and art inspire new perspectives.
+                    </p>
+                  </div>
+
+                  <div className="border-t border-stone-700 pt-4 mt-6 flex items-center justify-between">
+                    <span className="bg-amber-300 text-stone-900 text-xs font-bold px-3 py-1 rounded-full">
+                      Featured Showcase
+                    </span>
+                    <button
+                      onClick={() => setActiveTab("Curate")}
+                      className="border border-white text-white text-sm rounded-full px-4 py-1 hover:bg-white hover:text-stone-900 transition cursor-pointer"
+                    >
+                      Explore
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* CURATE GALLERY VIEW (with Category Filter Tabs + .map()) */}
+        {activeTab === "Curate" && (
+          <div>
+            <div className="text-center mb-8">
+              <h1 className="text-5xl font-normal mb-2">Create. Curate. Connect.</h1>
+              <p className="text-lg text-stone-600">
+                Explore curated aesthetics from creators around the globe
+              </p>
+            </div>
